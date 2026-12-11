@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trần Ngọc Hiếu</title>
+<meta name="claude:search" content="Trang cá nhân một trang của một phó giám đốc kinh doanh bất động sản cho thuê tại TP.HCM, nền xanh đêm có sao, chữ serif màu kem và điểm nhấn xanh bạc hà. Người xem đọc giới thiệu, con số nổi bật, thành tích, dự án, kỹ năng, rồi ứng tuyển, ký gửi phòng hoặc liên hệ hợp tác. Giống một trang hồ sơ, portfolio cá nhân kiểu landing page tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* VOICE trang cá nhân điềm tĩnh, chuyên nghiệp, theo tinh thần trang Nhatanh.ai chị thích
+     IDEA bầu trời đêm thành phố: nền xanh đêm lấm tấm sao, chữ serif màu kem, điểm nhấn xanh bạc hà
+     PICTURE ảnh chân dung tròn có vòng viền bạc hà + các thẻ số liệu lớn
+     COLOUR đêm #0b1626, thẻ #12223a, chữ kem #f3ead8, xám #b6bfcc, bạc hà #5fd3a0 (một bảng màu cho cả hai theme)
+     TYPE Fraunces cho tiêu đề và số + Be Vietnam Pro cho chữ thân + JetBrains Mono cho nhãn nhỏ
+     LAYOUT laptop: ảnh trái, giới thiệu phải, 3 thẻ số bên dưới; điện thoại: ảnh, tên, nút, thẻ xếp dọc */
+  :root {
+    color-scheme: dark;
+    --bg: #0b1626; --card: #12223a; --card2: #0f1d31;
+    --ink: #f3ead8; --text: #dfe5ee; --muted: #a9b3c2; --line: #22344f;
+    --accent: #5fd3a0; --accent-ink: #5fd3a0; --accent-dark: #0b2a20;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body {
+    margin: 0; color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.7; overflow-x: hidden;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, #ffffff55 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 9%, #ffffff40 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 84% 42%, #ffffff3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 33% 61%, #ffffff33 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 52% 83%, #ffffff40 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 92%, #ffffff30 50%, transparent 51%),
+      radial-gradient(1px 1px at 91% 76%, #ffffff35 50%, transparent 51%);
+    background-size: 420px 520px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; color: var(--ink); letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+
+  /* Menu */
+  .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; text-decoration: none; white-space: nowrap; color: var(--ink); }
+  .nav-links { display: none; gap: 26px; margin: 0 0 0 auto; list-style: none; padding: 0; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav .btn { margin-left: auto; }
+
+  /* Buttons & links */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--accent); font: 600 0.98rem/1 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; white-space: nowrap; }
+  .btn-main { background: var(--accent); color: var(--accent-dark); }
+  .btn-main:hover { background: #7fe0b5; }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: #5fd3a01a; }
+  .btn-sm { min-height: 44px; padding: 0 18px; font-size: 0.93rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .textlinks { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 26px; }
+  .textlinks a { color: var(--accent); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .textlinks a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+  .sec-head p { color: var(--muted); margin-top: 10px; max-width: 60ch; }
+  .accent-rule { display: block; width: 36px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 18px; }
+
+  /* Hero */
+  .hero { padding: 48px 0 40px; border-top: 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-grid > * { min-width: 0; }
+  .hero h1 { font-size: clamp(2.5rem, 10vw, 4.2rem); font-weight: 600; }
+  .role { margin-top: 12px; font-size: 1.1rem; color: var(--muted); }
+  .role b { color: var(--accent); font-weight: 600; }
+  .portrait { width: min(72vw, 280px); aspect-ratio: 1; border-radius: 50%; padding: 12px; border: 3px solid var(--accent); position: relative; justify-self: center; }
+  .portrait::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid #ffffff1f; pointer-events: none; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; border-radius: 50%; }
+  .lead { font-size: 1.12rem; max-width: 58ch; margin: 22px 0 28px; color: var(--text); }
+
+  /* Stats */
+  .stats { padding: 8px 0 64px; border-top: 0; }
+  .stat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 28px; min-width: 0; }
+  .stat strong { display: block; font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 3.6rem); font-weight: 600; line-height: 1.05; color: var(--accent); white-space: nowrap; }
+  .stat span { display: block; margin-top: 12px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+
+  /* Area */
+  .area-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .area-list li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; color: var(--ink); }
+  .area-note { margin-top: 18px; color: var(--muted); }
+
+  /* Timeline */
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline .when { font-family: var(--mono); font-weight: 500; color: var(--accent); font-size: .95rem; line-height: 1.7; }
+  .timeline h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .timeline p { color: var(--muted); margin-top: 2px; }
+  .edu { margin-top: 28px; padding: 24px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+  .edu h3 { font-size: 1.25rem; }
+  .edu p { color: var(--muted); margin-top: 4px; }
+
+  /* Projects & skills */
+  .list-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .list-2 li { padding: 24px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; min-width: 0; }
+  .list-2 h3 { font-size: 1.3rem; }
+  .list-2 p { color: var(--muted); margin-top: 8px; }
+
+  /* Recruiting */
+  .recruit { background: var(--card2); }
+  .recruit .sec-head h2 { font-size: clamp(2rem, 7vw, 3rem); }
+  .roles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0 0 36px; }
+  .roles li { padding: 24px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; min-width: 0; }
+  .roles h3 { font-size: 1.4rem; color: var(--accent); }
+  .roles p { color: var(--muted); margin-top: 6px; }
+  .perks h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
+  .perks ul { margin: 0 0 32px; padding-left: 20px; }
+  .perks li { margin-bottom: 10px; }
+  .perks li::marker { color: var(--accent); }
+
+  /* Owner / partner */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .split > * { min-width: 0; }
+  .split p { max-width: 60ch; }
+
+  /* Contact */
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+  .contact-list .label { width: 100%; font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .contact-list .value { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; min-width: 0; text-decoration: none; color: var(--ink); margin-right: auto; }
+  .copy-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 0.9rem/1 var(--sans); cursor: pointer; }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .copy-msg { font-size: 0.9rem; color: var(--accent); min-height: 1em; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (min-width: 640px) {
+    .wrap { padding: 0 32px; }
+    .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .list-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .timeline li { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
+    .split { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; }
+    .contact-list .label { width: 100px; }
+    section { padding: 88px 0; }
+  }
+  @media (min-width: 900px) {
+    .nav-links { display: flex; }
+    .nav .btn { margin-left: 8px; }
+    .hero { padding: 88px 0 56px; }
+    .hero-grid { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo name" "photo body"; column-gap: 72px; row-gap: 0; align-items: center; }
+    .hero-name { grid-area: name; align-self: end; }
+    .hero-body { grid-area: body; align-self: start; }
+    .portrait { grid-area: photo; width: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Ngọc Hiếu</a>
+    <ul class="nav-links">
+      <li><a href="#thanh-tich">Thành tích</a></li>
+      <li><a href="#du-an">Dự án</a></li>
+      <li><a href="#tuyen-dung">Tuyển dụng</a></li>
+      <li><a href="#ky-gui">Ký gửi</a></li>
+      <li><a href="#hop-tac">Hợp tác</a></li>
+    </ul>
+    <a class="btn btn-main btn-sm" href="https://zalo.me/0915503875" target="_blank" rel="noopener">Nhắn Zalo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-name">
+        <p class="eyebrow">Về mình</p>
+        <h1>Trần Ngọc Hiếu</h1>
+        <p class="role"><b>Phó giám đốc kinh doanh</b> · Hifriendz</p>
+      </div>
+      <div class="portrait">
+        <img src="chan-dung-web.jpg" alt="Chân dung Trần Ngọc Hiếu" width="800" height="1000">
+      </div>
+      <div class="hero-body">
+        <p class="lead">Mình có hơn 4 năm làm bất động sản cho thuê và hiện quản lý kinh doanh tại 8 quận/huyện ở TP.HCM cùng Hifriendz. Mình đang tìm những đồng đội muốn phát triển nghiêm túc trong nghề.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://hifriendz.com/tuyen-dung/dang-ky/sWOwXYnr" target="_blank" rel="noopener">Ứng tuyển ngay</a>
+          <a class="btn btn-ghost" href="https://zalo.me/0915503875" target="_blank" rel="noopener">Ký gửi phòng</a>
+        </div>
+        <div class="textlinks">
+          <a href="#thanh-tich">Xem thành tích →</a>
+          <a href="https://www.facebook.com/share/1G3k2DmTix/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook của mình →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Con số nổi bật">
+    <div class="wrap">
+      <p class="eyebrow">Một vài con số</p>
+      <div class="stat-grid">
+        <div class="stat"><strong>4+ năm</strong><span>trong lĩnh vực BĐS cho thuê</span></div>
+        <div class="stat"><strong>8</strong><span>quận/huyện, 3 chi nhánh lớn</span></div>
+        <div class="stat"><strong>+55%</strong><span>doanh thu CN Chợ Lớn (T8/2026)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="khu-vuc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Khu vực phụ trách</h2>
+      </div>
+      <ul class="area-list">
+        <li>Quận 1</li><li>Quận 3</li><li>Quận 10</li><li>Quận 5</li>
+        <li>Quận 6</li><li>Quận 11</li><li>Quận 8</li><li>Bình Chánh</li>
+      </ul>
+      <p class="area-note">Trước đây mình làm thị trường Gò Vấp và Quận 12.</p>
+    </div>
+  </section>
+
+  <section id="thanh-tich">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Thành tích</h2>
+      </div>
+      <ol class="timeline">
+        <li><span class="when">06/2023</span><div><h3>Thành lập team</h3><p>Dẫn dắt team 12 tháng liên tục vượt KPI.</p></div></li>
+        <li><span class="when">11–12/2023</span><div><h3>Top 3 team xuất sắc toàn công ty</h3></div></li>
+        <li><span class="when">04/2024</span><div><h3>Top 2 team xuất sắc toàn công ty</h3></div></li>
+        <li><span class="when">3 lần</span><div><h3>Đưa team vượt 350 triệu doanh thu/tháng</h3><p>Hơn 100 deals/tháng.</p></div></li>
+        <li><span class="when">08/2024</span><div><h3>Lên vị trí Phó văn phòng</h3><p>Bắt đầu phát triển chi nhánh Chợ Lớn từ con số 0.</p></div></li>
+        <li><span class="when">12/2024</span><div><h3>Thăng tiến lên Phó giám đốc kinh doanh Hifriendz</h3><p>Quản lý chính 2 chi nhánh: Quận 8 – Bình Chánh và Chợ Lớn.</p></div></li>
+        <li><span class="when">08/2026</span><div><h3>CN Chợ Lớn đạt hơn 1,5 tỷ doanh thu</h3><p>Tăng 55% so với tháng 8/2025.</p></div></li>
+        <li><span class="when">09/2026 – nay</span><div><h3>Kiêm nhiệm quản lý thêm chi nhánh Trung Tâm</h3><p>Hiện phụ trách 3 chi nhánh: Quận 8 – Bình Chánh, Chợ Lớn và Trung Tâm.</p></div></li>
+      </ol>
+      <div class="edu">
+        <h3>Học vấn</h3>
+        <p>Tốt nghiệp loại giỏi, GPA 8.24 — khoa Khoa học Ứng dụng, Đại học Tôn Đức Thắng.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="du-an">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Dự án tiêu biểu</h2>
+      </div>
+      <ul class="list-2">
+        <li><h3>Dựng chi nhánh Chợ Lớn từ con số 0</h3><p>Sau gần 2 năm, doanh thu tháng 8/2026 đạt hơn 1,5 tỷ.</p></li>
+        <li><h3>4 năm dẫn dắt và phát triển team</h3></li>
+        <li><h3>Bộ slide đào tạo</h3><p>Về tư duy và chuyên môn BĐS cho thuê cho nhân viên mới.</p></li>
+        <li><h3>Quy trình sáng tạo và làm việc có hỗ trợ AI</h3></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ky-nang">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Kỹ năng</h2>
+      </div>
+      <ul class="list-2">
+        <li><h3>Tư duy chiến lược &amp; phát triển kinh doanh</h3></li>
+        <li><h3>Lãnh đạo &amp; phát triển con người</h3></li>
+        <li><h3>Quản trị vận hành &amp; giải quyết vấn đề</h3></li>
+        <li><h3>Truyền thông &amp; đào tạo đội ngũ</h3></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tuyen-dung" class="recruit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Mình đang tuyển dụng</h2>
+        <p>Nếu bạn muốn làm nghề BĐS cho thuê một cách bài bản và có lộ trình rõ ràng, hãy nhắn cho mình.</p>
+      </div>
+      <ul class="roles">
+        <li><h3>Nhân viên kinh doanh</h3><p>Chào đón người mới vào nghề. Nếu bạn đã có kinh nghiệm, bạn có thể lên thẳng nhân viên chính thức, không cần thử việc.</p></li>
+        <li><h3>Leader</h3></li>
+        <li><h3>Quản lý khu vực</h3></li>
+      </ul>
+      <div class="perks">
+        <h3>Bạn nhận được gì</h3>
+        <ul>
+          <li>Nguồn hàng nhiều nhất khu vực, trải dài các quận tại TP.HCM.</li>
+          <li>Hỗ trợ đóng mộc thực tập cho sinh viên.</li>
+          <li>Lộ trình phát triển rõ ràng: từ nhân viên mới có thể lên vị trí quản lý sau 6 tháng nếu có năng lực.</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn btn-main" href="https://hifriendz.com/tuyen-dung/dang-ky/sWOwXYnr" target="_blank" rel="noopener">Ứng tuyển ngay</a>
+        <a class="btn btn-ghost" href="mailto:Hieutran122000@gmail.com">Gửi CV qua email</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ky-gui">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <span class="accent-rule"></span>
+          <h2>Chủ nhà ký gửi phòng</h2>
+        </div>
+        <p>Bạn có phòng trọ hoặc căn hộ cần cho thuê? Hãy ký gửi với mình và đội ngũ Hifriendz. Nhắn Zalo để chúng ta trao đổi chi tiết.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-main" href="https://zalo.me/0915503875" target="_blank" rel="noopener">Ký gửi qua Zalo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hop-tac">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <span class="accent-rule"></span>
+          <h2>Hợp tác doanh nghiệp</h2>
+        </div>
+        <p>Hifriendz là công ty dịch vụ chuyên về BĐS cho thuê. Nếu doanh nghiệp của bạn muốn kết nối và hợp tác, mình rất sẵn lòng trao đổi.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="mailto:Hieutran122000@gmail.com">Gửi email hợp tác</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="lien-he">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="accent-rule"></span>
+        <h2>Liên hệ</h2>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="label">Zalo · Ngọc Hiếu</span>
+          <a class="value" href="https://zalo.me/0915503875" target="_blank" rel="noopener">0915 503 875</a>
+          <button class="copy-btn" type="button" data-copy="0915503875">Sao chép</button>
+          <span class="copy-msg" aria-live="polite"></span>
+        </li>
+        <li>
+          <span class="label">Email</span>
+          <a class="value" href="mailto:Hieutran122000@gmail.com">Hieutran122000@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="Hieutran122000@gmail.com">Sao chép</button>
+          <span class="copy-msg" aria-live="polite"></span>
+        </li>
+        <li>
+          <span class="label">Facebook</span>
+          <a class="value" href="https://www.facebook.com/share/1G3k2DmTix/?mibextid=wwXIfr" target="_blank" rel="noopener">Trần Ngọc Hiếu</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Trần Ngọc Hiếu</div>
+</footer>
+
+<script>
+{
+  const buttons = document.querySelectorAll('.copy-btn');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      const msg = btn.parentElement.querySelector('.copy-msg');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        msg.textContent = 'Đã chép';
+      } catch (e) {
+        msg.textContent = 'Hãy chép tay';
+      }
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { msg.textContent = ''; }, 2500);
+    });
+  });
+}
+</script>
+</body>
+</html>
